@@ -28,6 +28,7 @@ const SCREEN_MODULO: Record<TabId, Modulo> = {
   listado: "presupuesto",
   vencimientos_impuestos: "presupuesto",
   resumen: "presupuesto",
+  presupuestos_proyeccion: "presupuesto",
   configuracion: "configuracion",
   divisas: "divisas",
   precios_ganado: "precios_ganado",
@@ -237,6 +238,16 @@ export function canManageUsuariosCuenta(user: AuthUser | null): boolean {
   return Boolean(user?.es_admin_cuenta);
 }
 
+/** Quién ve / modifica una proyección: administradores de la cuenta (o plataforma). */
+export function canManageProyeccionVisibilidad(user: AuthUser | null): boolean {
+  return Boolean(
+    user?.es_super_admin ||
+      user?.es_admin_plataforma ||
+      user?.es_admin_cuenta ||
+      user?.rol === "admin"
+  );
+}
+
 /** Direcciones IP en registro de actividad: solo superadministrador de plataforma. */
 export function canVerIpEnActividad(user: AuthUser | null): boolean {
   return Boolean(user?.es_super_admin);
@@ -413,6 +424,7 @@ const SCREEN_EMPRESA_MODULO: Partial<Record<TabId, EmpresaModuloAccesoScreen>> =
   listado: "presupuesto",
   vencimientos_impuestos: "presupuesto",
   resumen: "presupuesto",
+  presupuestos_proyeccion: "presupuesto",
   divisas: "divisas",
   precios_ganado: "precios_ganado",
   simulador_venta_ganado: "simulador_venta_ganado",
@@ -460,6 +472,8 @@ export function canAccessScreen(user: AuthUser | null, screen: TabId): boolean {
   if (!user) return false;
   if (screen === "registro_actividad") return true;
   if (screen === "notas") return true;
+  /** Proyección personal: cada usuario autenticado maneja solo la suya. */
+  if (screen === "presupuestos_proyeccion") return true;
   if (screen === "ayuda") return true;
   if (screen === "usuarios") return false;
   if (screen === "documentos_digitales") return canAccessDocumentosDigitales(user);

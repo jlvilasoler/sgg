@@ -23,7 +23,7 @@ const PROFILE_MODULO_ORDER: Modulo[] = [
 ];
 
 const MODULO_MENU_SCREENS: Record<Modulo, TabId[]> = {
-  presupuesto: ["registro", "vencimientos_impuestos"],
+  presupuesto: ["registro", "presupuestos_proyeccion", "vencimientos_impuestos"],
   configuracion: ["configuracion"],
   divisas: ["divisas"],
   precios_ganado: ["precios_ganado"],
@@ -43,6 +43,7 @@ const NAV_LABEL_TO_SCREEN: Record<string, TabId> = {
   registro: "registro",
   listado: "registro",
   resumen: "registro",
+  presupuestos_proyeccion: "presupuestos_proyeccion",
   configuracion: "configuracion",
   divisas: "divisas",
   precios_ganado: "precios_ganado",
@@ -62,6 +63,7 @@ const NAV_LABEL_TO_SCREEN: Record<string, TabId> = {
   "Ingresar gasto": "registro",
   "Presupuesto / listado de gastos": "registro",
   Resumen: "registro",
+  Presupuestos: "presupuestos_proyeccion",
   Configuración: "configuracion",
   Divisas: "divisas",
   "Precios de Ganado": "precios_ganado",

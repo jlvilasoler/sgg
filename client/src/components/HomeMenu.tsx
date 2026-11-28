@@ -61,6 +61,11 @@ export const MENU_APPS: MenuApp[] = [
     subtitle: "Ingresar, ver y editar gastos",
   },
   {
+    id: "presupuestos_proyeccion",
+    label: "Presupuestos",
+    subtitle: "Tu proyección personal de presupuesto",
+  },
+  {
     id: "vencimientos_impuestos",
     label: "Vencimientos Impuestos",
     subtitle: "Cuotas y fechas de tributos",
@@ -133,6 +138,7 @@ export const MENU_SECTIONS: { id: string; label: string; appIds: TabId[] }[] = [
     label: "Principal",
     appIds: [
       "registro",
+      "presupuestos_proyeccion",
       "vencimientos_impuestos",
       "configuracion",
       "divisas",

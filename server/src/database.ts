@@ -61,6 +61,7 @@ import * as vencImpPrefs from "./vencimientos-impuestos-prefs-db.js";
 import * as pagosPersonalizadosDb from "./pagos-personalizados-db.js";
 import * as platformNotif from "./platform-notifications-db.js";
 import * as notasDb from "./notas-db.js";
+import * as presupuestosProyeccionDb from "./presupuestos-proyeccion-db.js";
 import * as userStockVisib from "./user-stock-visibilidad-db.js";
 import { scheduleTeamChannelSync } from "./chat-channels-db.js";
 import * as simVenta from "./simulador-venta-ganado-db.js";
@@ -230,6 +231,7 @@ export async function initDb(): Promise<void> {
       pagosPersonalizadosDb.initPagosPersonalizadosTables(db),
       platformNotif.initPlatformNotificationsTables(db),
       notasDb.initNotasTable(db),
+      presupuestosProyeccionDb.initPresupuestosProyeccionTables(db),
     ]);
     // Después de USERS + EMPRESAS_OPERATIVAS (FK). No puede ir en el Promise.all de arriba.
     await userStockVisib.initUserStockVisibilidadTable(db);

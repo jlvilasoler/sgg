@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowLeftRight, CircleDollarSign } from "lucide-react";
+import { ArrowLeftRight, CircleDollarSign, TrendingUp } from "lucide-react";
 import type { TabId } from "../Header";
 import { StockGanaderoModuleIcon, StockEquinoModuleIcon, StockOvinoModuleIcon } from "../stock/StockControlSanitarioSectionTitle";
 
@@ -314,11 +314,16 @@ function IconAsistente({ className }: IconProps) {
   );
 }
 
+function IconPresupuestosProyeccion({ className }: IconProps) {
+  return <TrendingUp className={className} strokeWidth={1.65} />;
+}
+
 const ICONS: Record<TabId, (props: IconProps) => ReactNode> = {
   registro: IconRegistro,
   listado: IconListado,
   vencimientos_impuestos: IconVencimientosImpuestos,
   resumen: IconResumen,
+  presupuestos_proyeccion: IconPresupuestosProyeccion,
   configuracion: IconConfiguracion,
   divisas: IconDivisas,
   precios_ganado: IconPreciosGanado,
@@ -372,6 +377,11 @@ export const MENU_APP_THEMES: Record<TabId, MenuAppTheme> = {
     accent: "#d97706",
     accentSoft: "linear-gradient(145deg, #fffbeb 0%, #fef3c7 52%, #fde68a 100%)",
     accentGlow: "rgba(217, 119, 6, 0.28)",
+  },
+  presupuestos_proyeccion: {
+    accent: "#2d5a3d",
+    accentSoft: "linear-gradient(145deg, #f0f7f2 0%, #dcebdc 52%, #b8d4bc 100%)",
+    accentGlow: "rgba(45, 90, 61, 0.28)",
   },
   configuracion: {
     accent: "#64748b",

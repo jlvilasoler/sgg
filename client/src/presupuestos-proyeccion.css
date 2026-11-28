@@ -1,0 +1,1315 @@
+/* —— Presupuestos · proyección personal (scoped) —— */
+
+.presupuestos-proyeccion-module-page {
+  --sg-hub-workspace: #f3f2ed;
+  --sg-hub-surface: #ffffff;
+  --sg-hub-accent: #2d5a3d;
+  --sg-hub-accent-soft: rgba(45, 90, 61, 0.14);
+  --sg-hub-radius-md: 0.65rem;
+  --sg-hub-radius-card: 1.1rem;
+  --pp-bg: var(--sg-hub-workspace, #f3f2ed);
+  --pp-surface: var(--sg-hub-surface, #fff);
+  --pp-surface-2: color-mix(in srgb, var(--pp-bg) 70%, #e4e8df);
+  --pp-line: color-mix(in srgb, var(--bn-border, #eaecef) 92%, #c8d0c4);
+  --pp-line-strong: color-mix(in srgb, var(--bn-border, #eaecef) 55%, #a8b4a4);
+  --pp-ink: var(--text, #1a2e1f);
+  --pp-ink-2: var(--muted, #5c6b5f);
+  --pp-ink-3: color-mix(in srgb, var(--muted, #5c6b5f) 78%, #9aa59c);
+  --pp-accent: var(--primary, #2d5a3d);
+  --pp-accent-ink: #ffffff;
+  --pp-accent-soft: color-mix(in srgb, var(--pp-accent) 14%, #fff);
+  --pp-gold: var(--accent, #8b6914);
+  --pp-gold-ink: #3d3205;
+  --pp-gold-soft: color-mix(in srgb, var(--pp-gold) 22%, #fff8e6);
+  --pp-good: var(--bn-up, #03a66d);
+  --pp-warn: #a86a12;
+  --pp-warn-soft: #fbefd6;
+  --pp-bad: var(--danger, #a33);
+  --pp-bad-soft: #f8e1dd;
+  --pp-shadow: 0 2px 10px rgba(26, 46, 31, 0.06);
+  --pp-radius: var(--sg-hub-radius-md, 0.65rem);
+  --pp-radius-card: var(--sg-hub-radius-card, 1.1rem);
+  --pp-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.presupuestos-proyeccion-module-page .sg-hub-main--module {
+  background: var(--pp-bg);
+  padding: 0;
+  min-width: 0;
+}
+
+.presupuestos-proyeccion-module-page .pp-app {
+  color: var(--pp-ink);
+  font-size: 14px;
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.presupuestos-proyeccion-module-page .pp-num {
+  font-family: var(--pp-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* header */
+.presupuestos-proyeccion-module-page .pp-top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--pp-surface);
+  border-bottom: 1px solid var(--pp-line);
+  padding: 0.75rem 1rem 0.55rem;
+}
+
+.presupuestos-proyeccion-module-page .pp-top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.presupuestos-proyeccion-module-page .pp-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.presupuestos-proyeccion-module-page .pp-brand h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pp-ink);
+}
+
+.presupuestos-proyeccion-module-page .pp-empresa {
+  border: 1px dashed transparent;
+  background: transparent;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--pp-accent);
+  padding: 0 4px;
+  border-radius: 6px;
+  min-width: 5ch;
+}
+
+.presupuestos-proyeccion-module-page .pp-empresa:hover {
+  border-color: var(--pp-line-strong);
+}
+
+.presupuestos-proyeccion-module-page .pp-empresa:focus {
+  outline: none;
+  border-color: var(--pp-accent);
+  background: var(--pp-bg);
+}
+
+.presupuestos-proyeccion-module-page .pp-views {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  background: var(--pp-surface-2);
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.presupuestos-proyeccion-module-page .pp-views button {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  color: var(--pp-ink-2);
+  font-weight: 500;
+  font: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-views button[aria-pressed="true"] {
+  background: var(--pp-surface);
+  color: var(--pp-ink);
+  box-shadow: var(--pp-shadow);
+}
+
+.presupuestos-proyeccion-module-page .pp-save {
+  font-size: 12px;
+  color: var(--pp-ink-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pp-good);
+}
+
+.presupuestos-proyeccion-module-page .pp-save.busy .pp-dot {
+  background: var(--pp-warn);
+}
+
+.presupuestos-proyeccion-module-page .pp-save.err .pp-dot {
+  background: var(--pp-bad);
+}
+
+.presupuestos-proyeccion-module-page .pp-months {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.presupuestos-proyeccion-module-page .pp-mtab {
+  flex: 0 0 auto;
+  border: 1px solid var(--pp-line);
+  background: var(--pp-bg);
+  border-radius: 9px;
+  padding: 6px 12px 7px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 92px;
+  font: inherit;
+  color: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-mtab .pp-ml {
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.presupuestos-proyeccion-module-page .pp-mtab .pp-mt {
+  font-size: 11.5px;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-mtab[aria-current="true"] {
+  background: var(--pp-accent);
+  border-color: var(--pp-accent);
+  color: var(--pp-accent-ink);
+}
+
+.presupuestos-proyeccion-module-page .pp-mtab[aria-current="true"] .pp-mt {
+  color: var(--pp-accent-ink);
+  opacity: 0.85;
+}
+
+.presupuestos-proyeccion-module-page .pp-st {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pp-line-strong);
+}
+
+.presupuestos-proyeccion-module-page .pp-st.aprobado {
+  background: var(--pp-gold);
+}
+
+.presupuestos-proyeccion-module-page .pp-st.cerrado {
+  background: var(--pp-good);
+}
+
+.presupuestos-proyeccion-module-page .pp-mtab--add {
+  border-style: dashed;
+  color: var(--pp-accent);
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  flex-direction: row;
+}
+
+.presupuestos-proyeccion-module-page .pp-yr-sep {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: 12px;
+  color: var(--pp-ink-3);
+  padding: 0 2px 0 6px;
+  letter-spacing: 0.06em;
+  font-weight: 650;
+}
+
+.presupuestos-proyeccion-module-page .pp-main {
+  padding: 1rem 1rem 2.5rem;
+}
+
+.presupuestos-proyeccion-module-page .pp-banner {
+  margin: 0.75rem 1rem 0;
+  border-radius: var(--pp-radius);
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.presupuestos-proyeccion-module-page .pp-banner--soft {
+  background: var(--pp-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--pp-accent) 22%, transparent);
+  color: var(--pp-ink);
+}
+
+.presupuestos-proyeccion-module-page .pp-banner--open {
+  padding-bottom: 12px;
+}
+
+.presupuestos-proyeccion-module-page .pp-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-banner-text {
+  margin: 0;
+  flex: 1 1 220px;
+  line-height: 1.35;
+}
+
+.presupuestos-proyeccion-module-page .pp-banner-share-btn {
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--pp-accent) 35%, transparent);
+  background: var(--pp-surface);
+  color: var(--pp-accent);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.presupuestos-proyeccion-module-page .pp-banner-share-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pp-accent) 12%, var(--pp-surface));
+}
+
+.presupuestos-proyeccion-module-page .pp-banner-share-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.presupuestos-proyeccion-module-page .pp-banner-offline {
+  font-size: 12px;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-share-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--pp-accent) 18%, transparent);
+}
+
+.presupuestos-proyeccion-module-page .pp-share-hint {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--pp-ink-3);
+  line-height: 1.35;
+}
+
+.presupuestos-proyeccion-module-page .pp-share-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-share-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 72px;
+  gap: 8px;
+  padding: 0 4px 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-share-head > span:nth-child(2),
+.presupuestos-proyeccion-module-page .pp-share-head > span:nth-child(3) {
+  text-align: center;
+}
+
+.presupuestos-proyeccion-module-page .pp-share-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.presupuestos-proyeccion-module-page .pp-share-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 72px;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pp-surface) 70%, transparent);
+}
+
+.presupuestos-proyeccion-module-page .pp-share-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.presupuestos-proyeccion-module-page .pp-share-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.presupuestos-proyeccion-module-page .pp-share-rol {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-share-check {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  cursor: pointer;
+}
+
+.presupuestos-proyeccion-module-page .pp-share-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pp-accent);
+  cursor: pointer;
+}
+
+.presupuestos-proyeccion-module-page .pp-share-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.presupuestos-proyeccion-module-page .pp-undo-banner {
+  margin: 0.75rem 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--pp-ink);
+  color: #f8f6f0;
+  padding: 10px 14px;
+  border-radius: var(--pp-radius);
+  font-size: 13px;
+}
+
+/* month head / summary */
+.presupuestos-proyeccion-module-page .pp-mhead {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.presupuestos-proyeccion-module-page .pp-mhead h2 {
+  font-size: 1.85rem;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.presupuestos-proyeccion-module-page .pp-sub {
+  color: var(--pp-ink-3);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.presupuestos-proyeccion-module-page .pp-warn-inline {
+  color: var(--pp-warn);
+}
+
+.presupuestos-proyeccion-module-page .pp-seg {
+  display: inline-flex;
+  border: 1px solid var(--pp-line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.presupuestos-proyeccion-module-page .pp-seg button {
+  border: 0;
+  background: var(--pp-surface);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--pp-ink-2);
+  font: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-seg button + button {
+  border-left: 1px solid var(--pp-line-strong);
+}
+
+.presupuestos-proyeccion-module-page .pp-seg button[data-active="true"] {
+  background: var(--pp-ink);
+  color: #f8f6f0;
+  font-weight: 600;
+}
+
+.presupuestos-proyeccion-module-page .pp-summary {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)
+    minmax(0, 1.7fr);
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.presupuestos-proyeccion-module-page .pp-stat {
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-line);
+  border-radius: var(--pp-radius-card);
+  padding: 12px 14px;
+  min-width: 0;
+  box-shadow: var(--pp-shadow);
+}
+
+.presupuestos-proyeccion-module-page .pp-k {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pp-ink-3);
+  font-weight: 650;
+}
+
+.presupuestos-proyeccion-module-page .pp-v {
+  font-family: var(--pp-mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.presupuestos-proyeccion-module-page .pp-h {
+  font-size: 12px;
+  color: var(--pp-ink-3);
+  margin-top: 2px;
+}
+
+.presupuestos-proyeccion-module-page .pp-stat--total {
+  background: var(--pp-gold-soft);
+  border-color: color-mix(in srgb, var(--pp-gold) 35%, transparent);
+  color: var(--pp-gold-ink);
+}
+
+.presupuestos-proyeccion-module-page .pp-stat--sobro {
+  background: color-mix(in srgb, var(--pp-good) 10%, var(--pp-surface));
+  border-color: color-mix(in srgb, var(--pp-good) 28%, transparent);
+}
+
+.presupuestos-proyeccion-module-page .pp-stat--tc {
+  grid-column: auto;
+}
+
+.presupuestos-proyeccion-module-page .pp-tc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.presupuestos-proyeccion-module-page .pp-tc-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.presupuestos-proyeccion-module-page .pp-tc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.presupuestos-proyeccion-module-page .pp-tc-field > span {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-tc-field .pp-inl {
+  margin-top: 0;
+  font-size: 13px;
+  padding: 4px 6px;
+}
+
+.presupuestos-proyeccion-module-page .pp-moneda {
+  width: 68px;
+  flex: 0 0 auto;
+}
+
+.presupuestos-proyeccion-module-page .pp-empresa-cell {
+  font-weight: 600;
+  color: var(--pp-accent);
+}
+
+.presupuestos-proyeccion-module-page .pp-stat--total .pp-k,
+.presupuestos-proyeccion-module-page .pp-stat--total .pp-h {
+  color: var(--pp-gold-ink);
+  opacity: 0.8;
+}
+
+.presupuestos-proyeccion-module-page .pp-stat--total .pp-v {
+  font-size: 1.45rem;
+}
+
+.presupuestos-proyeccion-module-page .pp-inl {
+  width: 100%;
+  border: 1px solid var(--pp-line);
+  background: var(--pp-bg);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-family: var(--pp-mono);
+  font-size: 16px;
+  margin-top: 4px;
+  color: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-inl:focus {
+  outline: none;
+  border-color: var(--pp-accent);
+  box-shadow: 0 0 0 2px var(--sg-hub-accent-soft);
+}
+
+.presupuestos-proyeccion-module-page .pp-pos {
+  color: var(--pp-good);
+}
+
+.presupuestos-proyeccion-module-page .pp-neg {
+  color: var(--pp-bad);
+}
+
+.presupuestos-proyeccion-module-page .pp-muted {
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: start;
+}
+
+.presupuestos-proyeccion-module-page .pp-col,
+.presupuestos-proyeccion-module-page .pp-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.presupuestos-proyeccion-module-page .pp-panel {
+  background: var(--pp-surface);
+  border: 1px solid var(--pp-line);
+  border-radius: var(--pp-radius-card);
+  min-width: 0;
+  box-shadow: var(--pp-shadow);
+}
+
+.presupuestos-proyeccion-module-page .pp-panel-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--pp-line);
+  flex-wrap: wrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-panel-h h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.presupuestos-proyeccion-module-page .pp-sp {
+  flex: 1;
+}
+
+.presupuestos-proyeccion-module-page .pp-panel-b {
+  padding: 14px;
+}
+
+.presupuestos-proyeccion-module-page .pp-btn {
+  border: 1px solid var(--pp-line-strong);
+  background: var(--pp-surface);
+  border-radius: 8px;
+  padding: 6px 11px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font: inherit;
+  color: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-btn:hover {
+  background: var(--pp-surface-2);
+}
+
+.presupuestos-proyeccion-module-page .pp-btn--primary {
+  background: var(--pp-accent);
+  border-color: var(--pp-accent);
+  color: var(--pp-accent-ink);
+}
+
+.presupuestos-proyeccion-module-page .pp-btn--primary:hover {
+  filter: brightness(1.06);
+}
+
+.presupuestos-proyeccion-module-page .pp-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.presupuestos-proyeccion-module-page .pp-btn--danger {
+  color: var(--pp-bad);
+}
+
+.presupuestos-proyeccion-module-page .pp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.presupuestos-proyeccion-module-page .pp-tscroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.presupuestos-proyeccion-module-page .pp-plan {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 760px;
+}
+
+.presupuestos-proyeccion-module-page .pp-col-rubro {
+  width: 18%;
+}
+
+.presupuestos-proyeccion-module-page .pp-col-detalle {
+  width: 22%;
+}
+
+.presupuestos-proyeccion-module-page .pp-col-fecha {
+  width: 22%;
+}
+
+.presupuestos-proyeccion-module-page .pp-col-monto {
+  width: 12%;
+}
+
+.presupuestos-proyeccion-module-page .pp-col-estado {
+  width: 11%;
+}
+
+.presupuestos-proyeccion-module-page .pp-col-x {
+  width: 3%;
+}
+
+.presupuestos-proyeccion-module-page .pp-plan th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--pp-ink-3);
+  font-weight: 650;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--pp-line);
+  background: var(--pp-surface-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.presupuestos-proyeccion-module-page .pp-plan th.r,
+.presupuestos-proyeccion-module-page .pp-plan td.r {
+  text-align: right;
+}
+
+.presupuestos-proyeccion-module-page .pp-plan td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--pp-line);
+  vertical-align: middle;
+  overflow: hidden;
+}
+
+.presupuestos-proyeccion-module-page .pp-td-x {
+  text-align: center;
+  width: 2.5rem;
+}
+
+.presupuestos-proyeccion-module-page .pp-plan tr:hover td {
+  background: color-mix(in srgb, var(--pp-surface-2) 55%, transparent);
+}
+
+.presupuestos-proyeccion-module-page .pp-plan tr.paid td {
+  background: color-mix(in srgb, var(--pp-accent-soft) 70%, transparent);
+}
+
+.presupuestos-proyeccion-module-page .pp-cell {
+  box-sizing: border-box;
+  max-width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
+  padding: 5px 7px;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.presupuestos-proyeccion-module-page td > .pp-cell,
+.presupuestos-proyeccion-module-page .pp-rub > .pp-cell {
+  width: 100%;
+}
+
+.presupuestos-proyeccion-module-page .pp-cell:hover:not(:disabled) {
+  border-color: var(--pp-line);
+}
+
+.presupuestos-proyeccion-module-page .pp-cell:focus {
+  outline: none;
+  border-color: var(--pp-accent);
+  background: var(--pp-bg);
+}
+
+.presupuestos-proyeccion-module-page .pp-amt {
+  width: 100%;
+  text-align: right;
+  font-family: var(--pp-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Celda pendiente de completar a mano (vuelve a normal al llenarla) */
+.presupuestos-proyeccion-module-page .pp-cell--pendiente,
+.presupuestos-proyeccion-module-page .pp-amt--pendiente {
+  background: color-mix(in srgb, var(--pp-gold, #8b6914) 18%, #fff8d6) !important;
+  border-color: color-mix(in srgb, var(--pp-gold, #8b6914) 45%, #e6c84a) !important;
+  color: color-mix(in srgb, var(--pp-ink, #1a2e1f) 70%, #8b6914);
+}
+
+.presupuestos-proyeccion-module-page .pp-cell--pendiente::placeholder,
+.presupuestos-proyeccion-module-page .pp-amt--pendiente::placeholder {
+  color: color-mix(in srgb, var(--pp-gold, #8b6914) 55%, #7a6a2a);
+  opacity: 0.9;
+  font-size: 11px;
+}
+
+.presupuestos-proyeccion-module-page .pp-cell--pendiente:hover:not(:disabled),
+.presupuestos-proyeccion-module-page .pp-cell--pendiente:focus,
+.presupuestos-proyeccion-module-page .pp-amt--pendiente:hover:not(:disabled),
+.presupuestos-proyeccion-module-page .pp-amt--pendiente:focus {
+  background: color-mix(in srgb, var(--pp-gold, #8b6914) 26%, #fff3b0) !important;
+  border-color: var(--pp-gold, #8b6914) !important;
+}
+
+.presupuestos-proyeccion-module-page .pp-rub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+}
+
+.presupuestos-proyeccion-module-page .pp-rub .pp-cell {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.presupuestos-proyeccion-module-page .pp-sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: 0 0 auto;
+}
+
+.presupuestos-proyeccion-module-page .pp-fecha {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.presupuestos-proyeccion-module-page .pp-fecha-modo {
+  flex: 0 1 6.5rem;
+  width: 6.5rem;
+  min-width: 5.5rem;
+  max-width: 7rem;
+}
+
+.presupuestos-proyeccion-module-page .pp-fecha-dias {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.presupuestos-proyeccion-module-page .pp-day {
+  flex: 0 0 2.4rem;
+  width: 2.4rem;
+  max-width: 2.4rem;
+  min-width: 2.4rem;
+  text-align: center;
+  font-family: var(--pp-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.presupuestos-proyeccion-module-page .pp-fecha-mes {
+  flex: 0 0 auto;
+  font-family: var(--pp-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pp-ink-2);
+  line-height: 1;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-dash {
+  flex: 0 0 auto;
+  color: var(--pp-ink-3);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.presupuestos-proyeccion-module-page .pp-amtwrap {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.presupuestos-proyeccion-module-page .pp-equiv {
+  display: block;
+  font-size: 11px;
+  color: var(--pp-ink-3);
+  text-align: right;
+  padding-right: 8px;
+  font-family: var(--pp-mono);
+}
+
+.presupuestos-proyeccion-module-page .pp-pill {
+  border: 1px solid var(--pp-line-strong);
+  background: var(--pp-surface);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--pp-ink-2);
+  white-space: nowrap;
+  font: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-pill.on {
+  background: var(--pp-good);
+  border-color: var(--pp-good);
+  color: #fff;
+}
+
+.presupuestos-proyeccion-module-page .pp-x {
+  border: 0;
+  background: transparent;
+  color: var(--pp-ink-3);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.presupuestos-proyeccion-module-page .pp-x:hover {
+  background: var(--pp-bad-soft);
+  color: var(--pp-bad);
+}
+
+.presupuestos-proyeccion-module-page .pp-plan tfoot td {
+  font-weight: 600;
+  border-bottom: 0;
+  padding: 10px 8px;
+}
+
+.presupuestos-proyeccion-module-page .pp-tfoot-label {
+  text-align: right;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-tot {
+  font-family: var(--pp-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--pp-ink);
+}
+
+.presupuestos-proyeccion-module-page .pp-empty {
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-empty strong {
+  display: block;
+  color: var(--pp-ink);
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.presupuestos-proyeccion-module-page .pp-empty-acts {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-notes {
+  width: 100%;
+  min-height: 70px;
+  border: 1px solid var(--pp-line);
+  background: var(--pp-bg);
+  border-radius: 8px;
+  padding: 8px 10px;
+  resize: vertical;
+  font: inherit;
+  color: var(--pp-ink);
+}
+
+.presupuestos-proyeccion-module-page .pp-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.presupuestos-proyeccion-module-page .pp-bl {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.presupuestos-proyeccion-module-page .pp-bl span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-bt {
+  height: 7px;
+  background: var(--pp-surface-2);
+  border-radius: 4px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.presupuestos-proyeccion-module-page .pp-bt i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.presupuestos-proyeccion-module-page .pp-q {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.presupuestos-proyeccion-module-page .pp-q > div {
+  background: var(--pp-surface-2);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.presupuestos-proyeccion-module-page .pp-qv {
+  font-family: var(--pp-mono);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.presupuestos-proyeccion-module-page .pp-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--pp-ink-3);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.presupuestos-proyeccion-module-page svg text {
+  font-family: var(--pp-mono);
+  font-size: 10px;
+  fill: var(--pp-ink-3);
+}
+
+/* anual */
+.presupuestos-proyeccion-module-page .pp-anual-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 900px;
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table th,
+.presupuestos-proyeccion-module-page .pp-anual-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--pp-line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table th {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pp-ink-3);
+  background: var(--pp-surface-2);
+  font-weight: 650;
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table th button {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table th button:hover {
+  color: var(--pp-accent);
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table td:first-child,
+.presupuestos-proyeccion-module-page .pp-anual-table th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--pp-surface);
+  z-index: 1;
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table th:first-child {
+  background: var(--pp-surface-2);
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table td.z {
+  color: var(--pp-ink-3);
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table tr.tt td {
+  font-weight: 600;
+  background: var(--pp-surface-2);
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table tr.tt td:first-child {
+  background: var(--pp-surface-2);
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table tr.ty td {
+  background: var(--pp-gold-soft);
+  color: var(--pp-gold-ink);
+  font-weight: 600;
+}
+
+.presupuestos-proyeccion-module-page .pp-anual-table tr.ty td:first-child {
+  background: var(--pp-gold-soft);
+}
+
+/* rubros */
+.presupuestos-proyeccion-module-page .pp-rlist {
+  display: flex;
+  flex-direction: column;
+}
+
+.presupuestos-proyeccion-module-page .pp-rrow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 120px 140px auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--pp-line);
+}
+
+.presupuestos-proyeccion-module-page .pp-rrow.arch {
+  opacity: 0.55;
+}
+
+.presupuestos-proyeccion-module-page .pp-swb {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 0;
+  cursor: pointer;
+}
+
+.presupuestos-proyeccion-module-page .pp-meta {
+  font-size: 12px;
+  color: var(--pp-ink-3);
+  text-align: right;
+}
+
+.presupuestos-proyeccion-module-page .pp-rrow-acts {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-radd {
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+  flex-wrap: wrap;
+}
+
+.presupuestos-proyeccion-module-page .pp-radd input {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid var(--pp-line-strong);
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: var(--pp-bg);
+  font: inherit;
+  color: inherit;
+}
+
+/* modal */
+.presupuestos-proyeccion-module-page .pp-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 16, 11, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.presupuestos-proyeccion-module-page .pp-modal {
+  background: var(--pp-surface);
+  border-radius: 14px;
+  max-width: 420px;
+  width: 100%;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+}
+
+.presupuestos-proyeccion-module-page .pp-modal h4 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.presupuestos-proyeccion-module-page .pp-modal p {
+  margin: 0 0 14px;
+  color: var(--pp-ink-2);
+}
+
+.presupuestos-proyeccion-module-page .pp-modal input {
+  width: 100%;
+  border: 1px solid var(--pp-line-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--pp-bg);
+  margin-bottom: 14px;
+  font: inherit;
+  color: inherit;
+}
+
+.presupuestos-proyeccion-module-page .pp-modal-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 1080px) {
+  .presupuestos-proyeccion-module-page .pp-grid2 {
+    grid-template-columns: 1fr;
+  }
+  /* Resumen en una sola fila: en pantallas chicas se desplaza horizontal */
+  .presupuestos-proyeccion-module-page .pp-summary {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(12.5rem, 1fr);
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+  }
+  .presupuestos-proyeccion-module-page .pp-summary > .pp-stat {
+    scroll-snap-align: start;
+  }
+  .presupuestos-proyeccion-module-page .pp-stat--tc {
+    grid-column: auto;
+    min-width: 19rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .presupuestos-proyeccion-module-page .pp-summary {
+    grid-auto-columns: minmax(11.5rem, 78vw);
+  }
+  .presupuestos-proyeccion-module-page .pp-stat--tc {
+    min-width: 17rem;
+  }
+  .presupuestos-proyeccion-module-page .pp-brand h1,
+  .presupuestos-proyeccion-module-page .pp-empresa {
+    font-size: 1.05rem;
+  }
+  .presupuestos-proyeccion-module-page .pp-mhead h2 {
+    font-size: 1.45rem;
+  }
+  .presupuestos-proyeccion-module-page .pp-seg {
+    margin-left: 0;
+  }
+  .presupuestos-proyeccion-module-page .pp-views {
+    margin-left: 0;
+  }
+  .presupuestos-proyeccion-module-page .pp-rrow {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+  }
+  .presupuestos-proyeccion-module-page .pp-meta {
+    display: none;
+  }
+}

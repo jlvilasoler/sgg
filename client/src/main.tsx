@@ -10,6 +10,7 @@ import "./usuarios-actividad-hub.css";
 import "./usuarios-admin-hub.css";
 import "./arquitectura-sistema-hub.css";
 import "./presupuesto-hub.css";
+import "./presupuestos-proyeccion.css";
 import "./rrhh-hub.css";
 import "./divisas-hub.css";
 import "./mi-cuenta-hub.css";

@@ -5,6 +5,7 @@ const SCREEN_TITLES: Record<TabId, string> = {
   listado: "Listado de gastos",
   vencimientos_impuestos: "Vencimientos Impuestos",
   resumen: "Resumen",
+  presupuestos_proyeccion: "Presupuestos",
   configuracion: "Configuración",
   divisas: "Divisas",
   precios_ganado: "Precios de Ganado",

@@ -113,6 +113,7 @@ import * as primariaRural from "./primaria-rural-calendarios-db.js";
 import * as vencImpPrefs from "./vencimientos-impuestos-prefs-db.js";
 import * as pagosPersonalizadosDb from "./pagos-personalizados-db.js";
 import * as notasDb from "./notas-db.js";
+import * as presupuestosProyeccionDb from "./presupuestos-proyeccion-db.js";
 import { recordUserActivity } from "./user-activity.js";
 import { clientIp } from "./auth-security.js";
 
@@ -1662,6 +1663,202 @@ app.delete("/api/notas/:id", async (req, res) => {
     res.json({ ok: true });
   } catch (e) {
     res.status(400).json({ ok: false, error: (e as Error).message });
+  }
+});
+
+/** Proyección de presupuesto personal: propia + compartidas solo dentro de la misma cuenta. */
+app.get("/api/presupuestos-proyeccion", async (req, res) => {
+  if (!req.user) {
+    res.status(401).json({ ok: false, error: "No autenticado" });
+    return;
+  }
+  try {
+    const cuentaId = await cuentaIdParaInsert(req.user);
+    const data = await presupuestosProyeccionDb.listProyeccionesVisibles(
+      db.getDb(),
+      req.user.id,
+      cuentaId
+    );
+    res.json({ ok: true, data });
+  } catch (e) {
+    res.status(500).json({
+      ok: false,
+      error: e instanceof Error ? e.message : "Error al listar proyecciones",
+    });
+  }
+});
+
+app.get("/api/presupuestos-proyeccion/mia", async (req, res) => {
+  if (!req.user) {
+    res.status(401).json({ ok: false, error: "No autenticado" });
+    return;
+  }
+  try {
+    const cuentaId = await cuentaIdParaInsert(req.user);
+    const data = await presupuestosProyeccionDb.getOrCreateMia(
+      db.getDb(),
+      req.user.id,
+      cuentaId,
+      { config: null, months: {} },
+      "Mi proyección"
+    );
+    res.json({ ok: true, data });
+  } catch (e) {
+    res.status(400).json({
+      ok: false,
+      error: e instanceof Error ? e.message : "Error al abrir tu proyección",
+    });
+  }
+});
+
+app.get("/api/presupuestos-proyeccion/:id", async (req, res) => {
+  if (!req.user) {
+    res.status(401).json({ ok: false, error: "No autenticado" });
+    return;
+  }
+  const id = Number(req.params.id);
+  if (!Number.isFinite(id) || id <= 0) {
+    res.status(400).json({ ok: false, error: "Id inválido" });
+    return;
+  }
+  try {
+    const cuentaId = await cuentaIdParaInsert(req.user);
+    const data = await presupuestosProyeccionDb.getProyeccionVisible(
+      db.getDb(),
+      id,
+      req.user.id,
+      cuentaId
+    );
+    if (!data) {
+      res.status(404).json({ ok: false, error: "Proyección no encontrada o sin permiso" });
+      return;
+    }
+    res.json({ ok: true, data });
+  } catch (e) {
+    res.status(500).json({
+      ok: false,
+      error: e instanceof Error ? e.message : "Error al leer la proyección",
+    });
+  }
+});
+
+app.put("/api/presupuestos-proyeccion/mia", async (req, res) => {
+  if (!req.user) {
+    res.status(401).json({ ok: false, error: "No autenticado" });
+    return;
+  }
+  try {
+    const body = (req.body ?? {}) as {
+      payload?: { config?: unknown; months?: unknown };
+      titulo?: string;
+    };
+    const cuentaId = await cuentaIdParaInsert(req.user);
+    const data = await presupuestosProyeccionDb.saveMiaPayload(
+      db.getDb(),
+      req.user.id,
+      cuentaId,
+      {
+        config: body.payload?.config ?? null,
+        months: body.payload?.months ?? {},
+      },
+      body.titulo
+    );
+    res.json({ ok: true, data });
+  } catch (e) {
+    res.status(400).json({
+      ok: false,
+      error: e instanceof Error ? e.message : "Error al guardar la proyección",
+    });
+  }
+});
+
+app.put("/api/presupuestos-proyeccion/mia/compartidos", async (req, res) => {
+  if (!req.user) {
+    res.status(401).json({ ok: false, error: "No autenticado" });
+    return;
+  }
+  const puedeGestionar =
+    req.user.es_super_admin ||
+    req.user.es_admin_plataforma ||
+    req.user.es_admin_cuenta ||
+    req.user.rol === "admin";
+  if (!puedeGestionar) {
+    res.status(403).json({
+      ok: false,
+      error: "Solo los administradores eligen quién ve el contenido",
+    });
+    return;
+  }
+  try {
+    const body = (req.body ?? {}) as {
+      compartidos_con?: Array<
+        number | { usuario_id?: number; id?: number; permiso?: string }
+      >;
+    };
+    const cuentaId = await cuentaIdParaInsert(req.user);
+    const raw = Array.isArray(body.compartidos_con) ? body.compartidos_con : [];
+    const compartidos = raw
+      .map((item) => {
+        if (typeof item === "number") {
+          return { usuario_id: item, permiso: "ver" as const };
+        }
+        const uid = Number(item.usuario_id ?? item.id);
+        if (!Number.isFinite(uid)) return null;
+        return {
+          usuario_id: uid,
+          permiso: item.permiso === "editar" ? ("editar" as const) : ("ver" as const),
+        };
+      })
+      .filter((x): x is { usuario_id: number; permiso: "ver" | "editar" } => x != null);
+
+    const data = await presupuestosProyeccionDb.setMiaCompartidos(
+      db.getDb(),
+      req.user.id,
+      cuentaId,
+      compartidos
+    );
+    res.json({ ok: true, data });
+  } catch (e) {
+    res.status(400).json({
+      ok: false,
+      error: e instanceof Error ? e.message : "Error al actualizar visibilidad",
+    });
+  }
+});
+
+app.put("/api/presupuestos-proyeccion/:id", async (req, res) => {
+  if (!req.user) {
+    res.status(401).json({ ok: false, error: "No autenticado" });
+    return;
+  }
+  const id = Number(req.params.id);
+  if (!Number.isFinite(id) || id <= 0) {
+    res.status(400).json({ ok: false, error: "Id inválido" });
+    return;
+  }
+  try {
+    const body = (req.body ?? {}) as {
+      payload?: { config?: unknown; months?: unknown };
+      titulo?: string;
+    };
+    const cuentaId = await cuentaIdParaInsert(req.user);
+    const data = await presupuestosProyeccionDb.saveProyeccionSiPuedeEditar(
+      db.getDb(),
+      id,
+      req.user.id,
+      cuentaId,
+      {
+        config: body.payload?.config ?? null,
+        months: body.payload?.months ?? {},
+      },
+      body.titulo
+    );
+    res.json({ ok: true, data });
+  } catch (e) {
+    res.status(400).json({
+      ok: false,
+      error: e instanceof Error ? e.message : "Error al guardar la proyección",
+    });
   }
 });
 

@@ -43,6 +43,7 @@ import VencimientosImpuestos from "./components/VencimientosImpuestos";
 import ChatPanel from "./components/ChatPanel";
 import ChatInterno from "./components/ChatInterno";
 import Notas from "./components/Notas";
+import PresupuestosProyeccion from "./components/PresupuestosProyeccion";
 import AyudaManual from "./components/ayuda/AyudaManual";
 import Asistente from "./components/asistente/Asistente";
 import ChatExternalRequestHost from "./components/chat/ChatExternalRequestHost";
@@ -836,6 +837,13 @@ export default function App() {
                 onVolver={goHome}
                 onError={(m) => notify(m, false)}
                 onSuccess={(m) => notify(m, true)}
+              />
+            )}
+            {screen === "presupuestos_proyeccion" && user && (
+              <PresupuestosProyeccion
+                apiOnline={apiOnline}
+                currentUser={user}
+                onVolver={goHome}
               />
             )}
             {screen === "ayuda" && user && (

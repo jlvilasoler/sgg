@@ -755,6 +755,7 @@ const QUICK_MODULE_LABELS: Partial<Record<TabId, string>> = {
   registro: "Presupuesto",
   listado: "Listado",
   resumen: "Resumen",
+  presupuestos_proyeccion: "Proyección",
   vencimientos_impuestos: "Vencimientos",
   stock_ganadero: "Stock",
   recursos_humanos: "RRHH",

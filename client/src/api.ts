@@ -6024,6 +6024,62 @@ export async function patchPagoPersonalizadoCuota(
   return json.data;
 }
 
+export type ProyeccionPermiso = "ver" | "editar";
+
+export interface ProyeccionCompartidoUsuario {
+  id: number;
+  nombre: string;
+  permiso: ProyeccionPermiso;
+}
+
+export interface ProyeccionApiRow {
+  id: number;
+  usuario_id: number;
+  cuenta_id: number;
+  titulo: string;
+  autor_nombre: string;
+  es_propia: boolean;
+  puede_editar: boolean;
+  compartidos_con: ProyeccionCompartidoUsuario[];
+  payload: { config: unknown; months: unknown };
+  creado_en: string;
+  actualizado_en: string;
+}
+
+export async function fetchPresupuestoProyeccionMia(): Promise<ProyeccionApiRow> {
+  const json = await request<{ ok: true; data: ProyeccionApiRow }>(
+    "/presupuestos-proyeccion/mia"
+  );
+  return json.data;
+}
+
+export async function savePresupuestoProyeccionMia(
+  payload: { config: unknown; months: unknown },
+  titulo?: string
+): Promise<ProyeccionApiRow> {
+  const json = await request<{ ok: true; data: ProyeccionApiRow }>(
+    "/presupuestos-proyeccion/mia",
+    {
+      method: "PUT",
+      body: JSON.stringify({ payload, titulo }),
+    }
+  );
+  return json.data;
+}
+
+export async function setPresupuestoProyeccionCompartidos(
+  compartidos: Array<{ usuario_id: number; permiso: ProyeccionPermiso }>
+): Promise<ProyeccionApiRow> {
+  const json = await request<{ ok: true; data: ProyeccionApiRow }>(
+    "/presupuestos-proyeccion/mia/compartidos",
+    {
+      method: "PUT",
+      body: JSON.stringify({ compartidos_con: compartidos }),
+    }
+  );
+  return json.data;
+}
+
 export async function fetchNotas(options?: { limit?: number }): Promise<Nota[]> {
   const q =
     options?.limit != null && options.limit > 0

@@ -18,6 +18,7 @@ export type TabId =
   | "documentos_digitales"
   | "panel_admin_sitio"
   | "vencimientos_impuestos"
+  | "presupuestos_proyeccion"
   | "notas"
   | "campo_mapa"
   | "tareas_operativas"
