@@ -49390,8 +49390,8 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-control-sanitario-sub-item--registro .stock-control-sanitario-sub-item-icon {
-  color: #0f766e;
-  background: #ecfdf5;
+  color: #3f6212;
+  background: #f1f6e8;
 }
 
 .stock-control-sanitario-sub-item--vid .stock-control-sanitario-sub-item-icon {
@@ -49514,7 +49514,7 @@ button.sg-kpi-card:disabled {
   width: 1.45rem;
   height: 1.45rem;
   border-radius: 7px;
-  background: #f8faf9;
+  background: #f8f9f4;
   border: 1px solid rgba(45, 90, 61, 0.1);
   color: #64748b;
   box-shadow: 0 1px 2px rgba(15, 35, 24, 0.03);
@@ -49547,14 +49547,14 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-control-sanitario-section-title--controles .stock-control-sanitario-section-title-icon {
-  color: #0f766e;
-  background: linear-gradient(145deg, #f0fdfa 0%, #ccfbf1 100%);
-  border-color: rgba(15, 118, 110, 0.12);
+  color: #3f6212;
+  background: linear-gradient(145deg, #f7faf1 0%, #e3eecf 100%);
+  border-color: rgba(63, 98, 18, 0.12);
 }
 
 .stock-control-sanitario-section-title--historial .stock-control-sanitario-section-title-icon {
-  color: #2d5a3d;
-  background: linear-gradient(145deg, #f4faf6 0%, #e8f2ec 100%);
+  color: #3f6212;
+  background: linear-gradient(145deg, #f5f9ee 0%, #e9efdd 100%);
   border-color: rgba(45, 90, 61, 0.12);
 }
 
@@ -49790,21 +49790,21 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-control-sanitario-marca-ficha-link {
-  color: #0f766e;
+  color: #3f6212;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(15, 118, 110, 0.35);
+  text-decoration-color: rgba(63, 98, 18, 0.35);
   text-underline-offset: 2px;
   cursor: pointer;
 }
 
 .stock-control-sanitario-marca-ficha-link:hover {
-  color: #0d9488;
-  text-decoration-color: rgba(13, 148, 136, 0.65);
+  color: #558b2f;
+  text-decoration-color: rgba(124, 179, 66, 0.65);
 }
 
 .stock-control-sanitario-marca-ficha-link:focus-visible {
-  outline: 2px solid #14b8a6;
+  outline: 2px solid #7cb342;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -51154,7 +51154,7 @@ button.sg-kpi-card:disabled {
 .stock-control-sanitario-sugerencia-hint {
   font-size: 0.68rem;
   font-weight: 500;
-  color: #0f766e;
+  color: #3f6212;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
@@ -51428,9 +51428,9 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-control-sanitario-tag--forma {
-  color: #0f766e;
-  background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%);
-  border: 1px solid rgba(15, 118, 110, 0.16);
+  color: #3f6212;
+  background: linear-gradient(180deg, #f7faf1 0%, #e3eecf 100%);
+  border: 1px solid rgba(63, 98, 18, 0.16);
 }
 
 .stock-control-sanitario-tag--dosis {
@@ -51608,10 +51608,10 @@ button.sg-kpi-card:disabled {
 .stock-sanidad-dash {
   min-width: 0;
   padding: 0.9rem 1.1rem;
-  border: 1px solid #99f6e4;
+  border: 1px solid #c5dca4;
   border-radius: 12px;
-  background: linear-gradient(165deg, #fff 0%, #f0fdfa 55%, #ecfdf5 100%);
-  box-shadow: 0 4px 18px rgba(13, 148, 136, 0.07);
+  background: linear-gradient(165deg, #fff 0%, #f7faf1 55%, #f1f6e8 100%);
+  box-shadow: 0 4px 18px rgba(124, 179, 66, 0.07);
 }
 
 .stock-sanidad-dash--band {
@@ -51624,7 +51624,7 @@ button.sg-kpi-card:disabled {
   gap: 0.65rem;
   margin-bottom: 0.85rem;
   padding-bottom: 0.7rem;
-  border-bottom: 1px solid #ccfbf1;
+  border-bottom: 1px solid #e3eecf;
 }
 
 .stock-sanidad-dash-head-copy {
@@ -51638,15 +51638,15 @@ button.sg-kpi-card:disabled {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 9px;
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #e3eecf;
+  color: #3f6212;
   flex-shrink: 0;
 }
 
 .stock-sanidad-dash-title {
   margin: 0;
   font-size: 0.95rem;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-dash-sub {
@@ -51714,9 +51714,9 @@ button.sg-kpi-card:disabled {
   border-radius: 9px;
   background: linear-gradient(
     90deg,
-    rgba(13, 148, 136, 0.06) 0%,
-    rgba(13, 148, 136, 0.14) 50%,
-    rgba(13, 148, 136, 0.06) 100%
+    rgba(124, 179, 66, 0.06) 0%,
+    rgba(124, 179, 66, 0.14) 50%,
+    rgba(124, 179, 66, 0.06) 100%
   );
   background-size: 200% 100%;
   animation: stock-sanidad-dash-shimmer 1.2s ease-in-out infinite;
@@ -51777,15 +51777,15 @@ button.sg-kpi-card:disabled {
   height: 2.75rem;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #e3eecf;
+  color: #3f6212;
 }
 
 .stock-sanidad-dash-empty-title {
   margin: 0 0 0.25rem;
   font-size: 0.92rem;
   font-weight: 600;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-dash-empty-text {
@@ -51807,7 +51807,7 @@ button.sg-kpi-card:disabled {
   padding: 0.55rem 0.65rem;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #ccfbf1;
+  border: 1px solid #e3eecf;
   min-width: 0;
 }
 
@@ -51823,11 +51823,11 @@ button.sg-kpi-card:disabled {
 .stock-sanidad-dash-kpi strong {
   font-size: 1.12rem;
   line-height: 1.1;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-dash-kpi-icon {
-  color: #14b8a6;
+  color: #7cb342;
   flex-shrink: 0;
 }
 
@@ -51853,7 +51853,7 @@ button.sg-kpi-card:disabled {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-dash-bars {
@@ -51882,7 +51882,7 @@ button.sg-kpi-card:disabled {
 
 .stock-sanidad-dash-bar-count {
   font-weight: 700;
-  color: #0f766e;
+  color: #3f6212;
   flex-shrink: 0;
 }
 
@@ -51901,11 +51901,11 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-dash-bar-fill--producto {
-  background: linear-gradient(90deg, #2dd4bf, #0d9488);
+  background: linear-gradient(90deg, #9ccc65, #558b2f);
 }
 
 .stock-sanidad-dash-bar-fill--motivo {
-  background: linear-gradient(90deg, #67e8f9, #0891b2);
+  background: linear-gradient(90deg, #aed581, #689f38);
 }
 
 .stock-sanidad-dash-timeline-head {
@@ -51943,14 +51943,14 @@ button.sg-kpi-card:disabled {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background: #fff;
-  color: #0f766e;
+  color: #3f6212;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, opacity 0.15s;
 }
 
 .stock-sanidad-dash-timeline-nav-btn:hover:not(:disabled) {
-  background: #f0fdfa;
-  border-color: #99f6e4;
+  background: #f7faf1;
+  border-color: #c5dca4;
 }
 
 .stock-sanidad-dash-timeline-nav-btn:disabled {
@@ -52057,7 +52057,7 @@ button.sg-kpi-card:disabled {
   min-width: 0;
   font-size: 0.82rem;
   line-height: 1.3;
-  color: #134e4a;
+  color: #365314;
   word-break: break-word;
 }
 
@@ -52086,7 +52086,7 @@ button.sg-kpi-card:disabled {
 .stock-sanidad-dash-timeline-periodo {
   margin: 0.25rem 0 0;
   font-size: 0.7rem;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-dash-timeline-card-btn {
@@ -52107,14 +52107,14 @@ button.sg-kpi-card:disabled {
 
 .stock-sanidad-dash-timeline-card-btn:hover .stock-sanidad-dash-timeline-card,
 .stock-sanidad-dash-timeline-card-btn:focus-visible .stock-sanidad-dash-timeline-card {
-  border-color: rgba(13, 148, 136, 0.45);
+  border-color: rgba(124, 179, 66, 0.45);
   box-shadow:
-    0 0 0 1px rgba(13, 148, 136, 0.12),
-    0 6px 16px rgba(13, 148, 136, 0.12);
+    0 0 0 1px rgba(124, 179, 66, 0.12),
+    0 6px 16px rgba(124, 179, 66, 0.12);
 }
 
 .stock-sanidad-dash-timeline-card-btn:focus-visible {
-  outline: 2px solid rgba(13, 148, 136, 0.55);
+  outline: 2px solid rgba(124, 179, 66, 0.55);
   outline-offset: 2px;
 }
 
@@ -52133,8 +52133,8 @@ button.sg-kpi-card:disabled {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: linear-gradient(165deg, #f8fbfb 0%, #eef6f5 48%, #f4f8f7 100%);
-  border: 1px solid rgba(13, 148, 136, 0.16);
+  background: linear-gradient(165deg, #f9faf6 0%, #f1f5ea 48%, #f6f8f2 100%);
+  border: 1px solid rgba(124, 179, 66, 0.16);
   border-radius: 20px;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.9) inset,
@@ -52147,7 +52147,7 @@ button.sg-kpi-card:disabled {
   left: 0;
   right: 0;
   height: 5px;
-  background: linear-gradient(90deg, #0d9488 0%, #14b8a6 40%, #2dd4bf 70%, #5eead4 100%);
+  background: linear-gradient(90deg, #558b2f 0%, #7cb342 40%, #9ccc65 70%, #aed581 100%);
   border-radius: 20px 20px 0 0;
 }
 
@@ -52158,10 +52158,10 @@ button.sg-kpi-card:disabled {
   gap: 1rem;
   flex-shrink: 0;
   padding: 1.25rem 1.45rem 1.15rem;
-  border-bottom: 1px solid rgba(13, 148, 136, 0.1);
+  border-bottom: 1px solid rgba(124, 179, 66, 0.1);
   background:
-    radial-gradient(ellipse 80% 120% at 0% 0%, rgba(20, 184, 166, 0.1) 0%, transparent 55%),
-    linear-gradient(135deg, #ffffff 0%, color-mix(in srgb, #0d9488 4%, #ffffff) 100%);
+    radial-gradient(ellipse 80% 120% at 0% 0%, rgba(124, 179, 66, 0.1) 0%, transparent 55%),
+    linear-gradient(135deg, #ffffff 0%, color-mix(in srgb, #558b2f 4%, #ffffff) 100%);
 }
 
 .stock-sanidad-movimiento-hero-main {
@@ -52182,12 +52182,12 @@ button.sg-kpi-card:disabled {
   width: 3.35rem;
   height: 3.35rem;
   border-radius: 15px;
-  border: 1px solid rgba(13, 148, 136, 0.22);
-  background: linear-gradient(145deg, #ecfdf5 0%, #99f6e4 120%);
-  color: #0f766e;
+  border: 1px solid rgba(124, 179, 66, 0.22);
+  background: linear-gradient(145deg, #f1f6e8 0%, #c5dca4 120%);
+  color: #3f6212;
   flex-shrink: 0;
   box-shadow:
-    0 4px 14px rgba(13, 148, 136, 0.18),
+    0 4px 14px rgba(124, 179, 66, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
@@ -52206,7 +52206,7 @@ button.sg-kpi-card:disabled {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
-  color: #0f3d3a;
+  color: #243322;
   word-break: break-word;
 }
 
@@ -52238,9 +52238,9 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-movimiento-chip--forma {
-  color: #0f766e;
-  background: rgba(20, 184, 166, 0.12);
-  border-color: rgba(13, 148, 136, 0.22);
+  color: #3f6212;
+  background: rgba(124, 179, 66, 0.12);
+  border-color: rgba(124, 179, 66, 0.22);
 }
 
 .stock-sanidad-movimiento-chip--dosis {
@@ -52288,7 +52288,7 @@ button.sg-kpi-card:disabled {
   justify-content: center;
   width: 2.35rem;
   height: 2.35rem;
-  border: 1px solid rgba(13, 148, 136, 0.2);
+  border: 1px solid rgba(124, 179, 66, 0.2);
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.92);
   color: #475569;
@@ -52302,9 +52302,9 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-movimiento-close:hover {
-  background: #f0fdfa;
-  border-color: #14b8a6;
-  color: #0f766e;
+  background: #f7faf1;
+  border-color: #7cb342;
+  color: #3f6212;
   transform: scale(1.04);
 }
 
@@ -52331,9 +52331,9 @@ button.sg-kpi-card:disabled {
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(13, 148, 136, 0.08) 0%,
-    rgba(13, 148, 136, 0.18) 50%,
-    rgba(13, 148, 136, 0.08) 100%
+    rgba(124, 179, 66, 0.08) 0%,
+    rgba(124, 179, 66, 0.18) 50%,
+    rgba(124, 179, 66, 0.08) 100%
   );
   background-size: 200% 100%;
   animation: stock-sanidad-movimiento-shimmer 1.2s ease-in-out infinite;
@@ -52381,10 +52381,10 @@ button.sg-kpi-card:disabled {
   gap: 0.85rem;
   padding: 0.95rem 1rem;
   border-radius: 14px;
-  background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
-  border: 1px solid rgba(13, 148, 136, 0.18);
+  background: linear-gradient(145deg, #ffffff 0%, #f1f6e8 100%);
+  border: 1px solid rgba(124, 179, 66, 0.18);
   box-shadow:
-    0 2px 10px rgba(13, 148, 136, 0.08),
+    0 2px 10px rgba(124, 179, 66, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
@@ -52392,7 +52392,7 @@ button.sg-kpi-card:disabled {
   flex-shrink: 0;
   width: 1.35rem;
   height: 1.35rem;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-movimiento-animal-ids {
@@ -52404,7 +52404,7 @@ button.sg-kpi-card:disabled {
   font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #134e4a;
+  color: #365314;
   font-variant-numeric: tabular-nums;
   word-break: break-all;
   line-height: 1.2;
@@ -52454,7 +52454,7 @@ button.sg-kpi-card:disabled {
   padding: 0.48rem 0.6rem;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(13, 148, 136, 0.08);
+  border: 1px solid rgba(124, 179, 66, 0.08);
 }
 
 .stock-sanidad-movimiento-spec-row dt {
@@ -52508,7 +52508,7 @@ button.sg-kpi-card:disabled {
 .stock-sanidad-movimiento-card {
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(13, 148, 136, 0.1);
+  border: 1px solid rgba(124, 179, 66, 0.1);
   box-shadow: 0 2px 8px rgba(15, 35, 24, 0.04);
   overflow: hidden;
 }
@@ -52522,9 +52522,9 @@ button.sg-kpi-card:disabled {
   align-items: center;
   gap: 0.4rem;
   padding: 0.55rem 0.85rem;
-  border-bottom: 1px solid rgba(13, 148, 136, 0.08);
+  border-bottom: 1px solid rgba(124, 179, 66, 0.08);
   background: rgba(236, 253, 245, 0.55);
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-movimiento-card-head h3 {
@@ -52533,7 +52533,7 @@ button.sg-kpi-card:disabled {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #134e4a;
+  color: #365314;
 }
 
 .stock-sanidad-movimiento-card-body {
@@ -52549,8 +52549,8 @@ button.sg-kpi-card:disabled {
 .stock-sanidad-movimiento-highlight {
   padding: 0.65rem 0.75rem;
   border-radius: 10px;
-  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
-  border: 1px solid rgba(13, 148, 136, 0.16);
+  background: linear-gradient(135deg, #f1f6e8 0%, #f7faf1 100%);
+  border: 1px solid rgba(124, 179, 66, 0.16);
 }
 
 .stock-sanidad-movimiento-highlight-label,
@@ -52569,7 +52569,7 @@ button.sg-kpi-card:disabled {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.45;
-  color: #0f766e;
+  color: #3f6212;
   font-weight: 600;
 }
 
@@ -52605,7 +52605,7 @@ button.sg-kpi-card:disabled {
 
 .stock-sanidad-movimiento-info-value--emph {
   font-weight: 700;
-  color: #134e4a;
+  color: #365314;
 }
 
 .stock-sanidad-movimiento-info-value--empty {
@@ -52621,7 +52621,7 @@ button.sg-kpi-card:disabled {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.75rem 1.35rem 0.95rem;
-  border-top: 1px solid rgba(13, 148, 136, 0.1);
+  border-top: 1px solid rgba(124, 179, 66, 0.1);
   background: rgba(255, 255, 255, 0.82);
 }
 
@@ -52701,15 +52701,15 @@ button.sg-kpi-card:disabled {
   align-items: baseline;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: linear-gradient(145deg, #f0fdfa 0%, #ecfdf5 100%);
-  border: 1px solid #99f6e4;
+  background: linear-gradient(145deg, #f7faf1 0%, #f1f6e8 100%);
+  border: 1px solid #c5dca4;
   border-radius: 10px;
   font-size: 0.9rem;
 }
 
 .stock-sanidad-seleccion-bar strong {
   font-size: 1.15rem;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-grupos-filtros {
@@ -52726,14 +52726,14 @@ button.sg-kpi-card:disabled {
   flex-direction: column;
   gap: 0.75rem;
   padding: 0.85rem 0.95rem;
-  background: linear-gradient(165deg, #fff 0%, #f8fffe 48%, #f0fdfa 100%);
-  border: 1px solid #ccfbf1;
+  background: linear-gradient(165deg, #fff 0%, #f9fbf5 48%, #f7faf1 100%);
+  border: 1px solid #e3eecf;
   border-radius: 14px;
   height: 100%;
   box-sizing: border-box;
   box-shadow:
-    0 1px 2px rgba(15, 118, 110, 0.05),
-    0 8px 24px rgba(15, 118, 110, 0.06);
+    0 1px 2px rgba(63, 98, 18, 0.05),
+    0 8px 24px rgba(63, 98, 18, 0.06);
 }
 
 .stock-sanidad-panel--filtros {
@@ -52764,8 +52764,8 @@ button.sg-kpi-card:disabled {
   height: 2rem;
   flex-shrink: 0;
   border-radius: 10px;
-  background: linear-gradient(145deg, #ccfbf1, #99f6e4);
-  color: #0f766e;
+  background: linear-gradient(145deg, #e3eecf, #c5dca4);
+  color: #3f6212;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
@@ -52779,7 +52779,7 @@ button.sg-kpi-card:disabled {
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #134e4a;
+  color: #365314;
   line-height: 1.25;
 }
 
@@ -52828,10 +52828,10 @@ button.sg-kpi-card:disabled {
   height: 1.85rem;
   flex-shrink: 0;
   padding: 0;
-  border: 1px solid #99f6e4;
+  border: 1px solid #c5dca4;
   border-radius: 999px;
   background: #fff;
-  color: #0f766e;
+  color: #3f6212;
   cursor: pointer;
   transition:
     background 0.16s ease,
@@ -52841,9 +52841,9 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-grupos-carousel-btn:hover:not(:disabled) {
-  background: #ecfdf5;
-  border-color: #2dd4bf;
-  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.12);
+  background: #f1f6e8;
+  border-color: #9ccc65;
+  box-shadow: 0 2px 8px rgba(124, 179, 66, 0.12);
 }
 
 .stock-sanidad-grupos-carousel-btn:disabled {
@@ -52852,7 +52852,7 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-grupos-carousel-btn:focus-visible {
-  outline: 2px solid #14b8a6;
+  outline: 2px solid #7cb342;
   outline-offset: 2px;
 }
 
@@ -52932,7 +52932,7 @@ button.sg-kpi-card:disabled {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-grupos-activos-chips {
@@ -52949,23 +52949,23 @@ button.sg-kpi-card:disabled {
   padding: 0.28rem 0.4rem 0.28rem 0.55rem;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(145deg, #14b8a6, #0d9488);
+  background: linear-gradient(145deg, #7cb342, #558b2f);
   color: #fff;
   font-size: 0.76rem;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.22);
+  box-shadow: 0 2px 8px rgba(124, 179, 66, 0.22);
   cursor: pointer;
   font-family: inherit;
   transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
 }
 
 .stock-sanidad-grupos-activos-chip:hover {
-  background: linear-gradient(145deg, #0d9488, #0f766e);
-  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.3);
+  background: linear-gradient(145deg, #558b2f, #3f6212);
+  box-shadow: 0 3px 10px rgba(124, 179, 66, 0.3);
 }
 
 .stock-sanidad-grupos-activos-chip:focus-visible {
-  outline: 2px solid #5eead4;
+  outline: 2px solid #aed581;
   outline-offset: 2px;
 }
 
@@ -53006,10 +53006,10 @@ button.sg-kpi-card:disabled {
   font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.25;
-  border: 1px solid #99f6e4;
+  border: 1px solid #c5dca4;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  color: #115e59;
+  color: #365314;
   cursor: pointer;
   transition:
     background 0.16s ease,
@@ -53026,9 +53026,9 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-grupo-chip:hover:not(:disabled) {
-  background: #ecfdf5;
-  border-color: #2dd4bf;
-  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.12);
+  background: #f1f6e8;
+  border-color: #9ccc65;
+  box-shadow: 0 2px 8px rgba(124, 179, 66, 0.12);
   transform: translateY(-1px);
 }
 
@@ -53037,7 +53037,7 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-grupo-chip:focus-visible {
-  outline: 2px solid #14b8a6;
+  outline: 2px solid #7cb342;
   outline-offset: 2px;
 }
 
@@ -53048,14 +53048,14 @@ button.sg-kpi-card:disabled {
 
 .stock-sanidad-grupo-chip.is-active {
   border-color: transparent;
-  background: linear-gradient(145deg, #14b8a6, #0d9488);
+  background: linear-gradient(145deg, #7cb342, #558b2f);
   color: #fff;
   font-weight: 600;
-  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+  box-shadow: 0 3px 10px rgba(124, 179, 66, 0.28);
 }
 
 .stock-sanidad-grupo-chip.is-active:hover:not(:disabled) {
-  background: linear-gradient(145deg, #0d9488, #0f766e);
+  background: linear-gradient(145deg, #558b2f, #3f6212);
   border-color: transparent;
   transform: translateY(-1px);
 }
@@ -53077,7 +53077,7 @@ button.sg-kpi-card:disabled {
   font-size: 0.68rem;
   line-height: 1;
   border-radius: 999px;
-  background: linear-gradient(145deg, #14b8a6, #0d9488);
+  background: linear-gradient(145deg, #7cb342, #558b2f);
   color: #fff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
@@ -53153,19 +53153,19 @@ button.sg-kpi-card:disabled {
 
 .stock-sanidad-filtro-chip.is-active {
   border-color: transparent;
-  background: linear-gradient(145deg, #14b8a6, #0d9488);
+  background: linear-gradient(145deg, #7cb342, #558b2f);
   color: #fff;
   font-weight: 600;
-  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+  box-shadow: 0 3px 10px rgba(124, 179, 66, 0.28);
 }
 
 .stock-sanidad-listado .table-wrap-stock-pro.stock-sanidad-table-wrap {
   margin-top: 0;
   max-height: min(70vh, 720px);
-  border-color: #ccfbf1;
+  border-color: #e3eecf;
   box-shadow:
-    0 1px 2px rgba(15, 118, 110, 0.05),
-    0 6px 18px rgba(15, 118, 110, 0.06);
+    0 1px 2px rgba(63, 98, 18, 0.05),
+    0 6px 18px rgba(63, 98, 18, 0.06);
 }
 
 .stock-sanidad-listado .stock-sanidad-table-pro {
@@ -53173,11 +53173,11 @@ button.sg-kpi-card:disabled {
 }
 
 .stock-sanidad-listado .stock-table-pro-row--selected td {
-  background: #ecfdf5;
+  background: #f1f6e8;
 }
 
 .stock-sanidad-listado .stock-table-pro-row--selected:hover td {
-  background: #d1fae5;
+  background: #dcedc8;
 }
 
 .stock-sanidad-empty {
@@ -53188,10 +53188,10 @@ button.sg-kpi-card:disabled {
 .stock-sanidad-registro {
   width: 100%;
   padding: 1rem 1.15rem;
-  border: 1px solid #99f6e4;
+  border: 1px solid #c5dca4;
   border-radius: 12px;
-  background: linear-gradient(180deg, #fff 0%, #f8fffe 100%);
-  box-shadow: 0 4px 20px rgba(13, 148, 136, 0.08);
+  background: linear-gradient(180deg, #fff 0%, #f9fbf5 100%);
+  box-shadow: 0 4px 20px rgba(124, 179, 66, 0.08);
 }
 
 .stock-sanidad-form {
@@ -53210,13 +53210,13 @@ button.sg-kpi-card:disabled {
   gap: 0.75rem 1.25rem;
   margin-bottom: 0.85rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid #ccfbf1;
+  border-bottom: 1px solid #e3eecf;
 }
 
 .stock-sanidad-form-title {
   margin: 0 0 0.2rem;
   font-size: 1.05rem;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-form-hint {
@@ -53270,7 +53270,7 @@ button.sg-kpi-card:disabled {
   flex-direction: column;
   gap: 0.65rem;
   padding: 0.75rem 0.9rem;
-  border: 1px solid #ccfbf1;
+  border: 1px solid #e3eecf;
   border-radius: 10px;
   background: rgba(240, 253, 250, 0.55);
 }
@@ -53423,15 +53423,15 @@ button.sg-kpi-card:disabled {
 .stock-sanidad-progreso {
   margin-top: 0.75rem;
   padding: 0.5rem 0.65rem;
-  background: #f0fdfa;
+  background: #f7faf1;
   border-radius: 8px;
   font-size: 0.8rem;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .stock-sanidad-progreso-bar {
   height: 4px;
-  background: #14b8a6;
+  background: #7cb342;
   border-radius: 2px;
   margin-bottom: 0.35rem;
   transition: width 0.2s;
@@ -56153,7 +56153,7 @@ button.sg-kpi-card:disabled {
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.65rem;
-  border: 1px solid rgba(13, 148, 136, 0.22);
+  border: 1px solid rgba(124, 179, 66, 0.22);
   border-radius: 10px;
   background: #fff;
 }
@@ -56183,15 +56183,15 @@ button.sg-kpi-card:disabled {
   margin-bottom: 0.85rem;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  border: 1px solid rgba(13, 148, 136, 0.18);
-  background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+  border: 1px solid rgba(124, 179, 66, 0.18);
+  background: linear-gradient(135deg, #f7faf1 0%, #f1f6e8 100%);
 }
 
 .config-sanitario-productos-nuevo-title {
   margin: 0 0 0.55rem;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .config-sanitario-productos-nuevo-row {
@@ -56233,9 +56233,9 @@ button.sg-kpi-card:disabled {
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(13, 148, 136, 0.08) 0%,
-    rgba(13, 148, 136, 0.2) 50%,
-    rgba(13, 148, 136, 0.08) 100%
+    rgba(124, 179, 66, 0.08) 0%,
+    rgba(124, 179, 66, 0.2) 50%,
+    rgba(124, 179, 66, 0.08) 100%
   );
   background-size: 200% 100%;
   animation: stock-sanidad-dash-shimmer 1.2s ease-in-out infinite;
@@ -56243,7 +56243,7 @@ button.sg-kpi-card:disabled {
 
 .config-sanitario-productos-table-wrap {
   overflow: auto;
-  border: 1px solid rgba(13, 148, 136, 0.12);
+  border: 1px solid rgba(124, 179, 66, 0.12);
   border-radius: 12px;
   background: #fff;
 }
@@ -56276,8 +56276,8 @@ button.sg-kpi-card:disabled {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 7px;
-  background: rgba(13, 148, 136, 0.1);
-  color: #0f766e;
+  background: rgba(124, 179, 66, 0.1);
+  color: #3f6212;
   flex-shrink: 0;
 }
 
@@ -56301,7 +56301,7 @@ button.sg-kpi-card:disabled {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: #0f766e;
+  color: #3f6212;
 }
 
 .config-sanitario-productos-btn-delete {
@@ -63966,4 +63966,116 @@ button.sg-kpi-card:disabled {
   display: block;
   font-size: 0.78rem;
   margin-top: 0.1rem;
+}
+
+/* —— Sanidad · modales e interior en estilo hub (verde / blanco) —— */
+.stock-control-sanitario-overlay:not(.stock-producto-ficha-overlay--hub) {
+  background: rgba(26, 33, 26, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.stock-control-sanitario-modal {
+  background: var(--sg-hub-workspace, #f3f2ed);
+  border: 1px solid var(--bn-border, #e4e3dc);
+  border-radius: var(--sg-hub-radius-card, 1.35rem);
+  box-shadow: 0 28px 70px rgba(20, 28, 20, 0.28);
+}
+
+.stock-control-sanitario-head {
+  background: #fff;
+  border-bottom: 1px solid var(--bn-border, #e4e3dc);
+}
+
+.stock-control-sanitario-head-icon {
+  border: none;
+  background: var(--sg-hub-accent-soft, rgba(124, 179, 66, 0.16));
+  color: #3f6212;
+  box-shadow: none;
+}
+
+.stock-control-sanitario-kicker {
+  color: #4d7c0f;
+}
+
+.stock-control-sanitario-kicker-icon {
+  color: #3f6212;
+  background: var(--sg-hub-accent-soft, rgba(124, 179, 66, 0.16));
+  border: none;
+  box-shadow: none;
+}
+
+.stock-control-sanitario-sub-item {
+  background: var(--sg-hub-workspace, #f3f2ed);
+  border-color: var(--bn-border, #e4e3dc);
+}
+
+.stock-control-sanitario-close {
+  background: var(--sg-hub-workspace, #f3f2ed);
+  border-radius: var(--sg-hub-radius-md, 0.65rem);
+}
+
+.stock-control-sanitario-section {
+  background: #fff;
+  border: 1px solid var(--bn-border, #e4e3dc);
+  border-radius: var(--sg-hub-radius-md, 0.65rem);
+  box-shadow: 0 2px 10px rgba(30, 35, 41, 0.04);
+}
+
+.stock-control-sanitario-modos {
+  background: var(--sg-hub-workspace, #f3f2ed);
+  border-color: var(--bn-border, #e4e3dc);
+}
+
+.stock-control-sanitario-modo.is-active {
+  color: #fff;
+  background: var(--sg-hub-sidebar, #1a211a);
+  box-shadow: none;
+}
+
+.stock-control-sanitario-field--locked {
+  background: var(--sg-hub-workspace, #f3f2ed) !important;
+}
+
+.stock-sanidad-movimiento-modal {
+  background: var(--sg-hub-workspace, #f3f2ed);
+  border: 1px solid var(--bn-border, #e4e3dc);
+  border-radius: var(--sg-hub-radius-card, 1.35rem);
+}
+
+.stock-sanidad-movimiento-accent {
+  border-radius: var(--sg-hub-radius-card, 1.35rem) var(--sg-hub-radius-card, 1.35rem) 0 0;
+}
+
+.stock-sanidad-movimiento-hero {
+  background: #fff;
+  border-bottom: 1px solid var(--bn-border, #e4e3dc);
+}
+
+.stock-sanidad-movimiento-hero-icon {
+  border: none;
+  background: var(--sg-hub-accent-soft, rgba(124, 179, 66, 0.16));
+  box-shadow: none;
+}
+
+.stock-sanidad-movimiento-close {
+  background: var(--sg-hub-workspace, #f3f2ed);
+  border-color: var(--bn-border, #e4e3dc);
+  border-radius: var(--sg-hub-radius-md, 0.65rem);
+}
+
+.stock-sanidad-dash-empty,
+.stock-sanidad-dash-kpi,
+.stock-sanidad-dash-timeline-card {
+  border-radius: var(--sg-hub-radius-md, 0.65rem);
+}
+
+.stock-sanidad-dash-empty-icon,
+.stock-sanidad-dash-head-icon,
+.stock-sanidad-panel-head-icon {
+  background: var(--sg-hub-accent-soft, rgba(124, 179, 66, 0.16));
+  box-shadow: none;
+}
+
+.stock-sanidad-progreso-bar {
+  background: linear-gradient(90deg, #7cb342, #9ccc65);
 }
