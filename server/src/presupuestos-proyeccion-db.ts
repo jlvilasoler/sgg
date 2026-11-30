@@ -209,7 +209,9 @@ async function syncCompartidos(
   if (!items.length) return;
   const stmt = db.prepare(
     `INSERT INTO PRESUPUESTOS_PROYECCION_COMPARTIDOS (proyeccion_id, usuario_id, permiso)
-     VALUES (?, ?, ?)`
+     VALUES (?, ?, ?)
+     ON CONFLICT (proyeccion_id, usuario_id) DO UPDATE SET permiso = EXCLUDED.permiso
+     RETURNING proyeccion_id`
   );
   for (const it of items) {
     await stmt.run(proyeccionId, it.usuario_id, it.permiso === "editar" ? "editar" : "ver");
