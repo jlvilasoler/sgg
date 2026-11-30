@@ -49,7 +49,7 @@ export default function ProyeccionCompartirBanner({
   );
 
   const load = useCallback(async () => {
-    if (!apiOnline) {
+    if (!apiOnline || !puedeGestionar) {
       setMiembros([]);
       setCompartidos([]);
       return;
@@ -118,6 +118,9 @@ export default function ProyeccionCompartirBanner({
       setSaving(false);
     }
   };
+
+  // Solo los administradores ven y gestionan quién accede a su proyección.
+  if (!puedeGestionar) return null;
 
   const partes = resumenPartes(compartidos);
   const canShare = apiOnline && (equipo.length > 0 || compartidos.length > 0);
